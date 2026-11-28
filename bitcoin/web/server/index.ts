@@ -183,6 +183,18 @@ async function describeTx(txid: string) {
 // ---------- API ----------
 
 const app = express();
+
+// Local-only API that drives Docker: refuse requests a web page on another site could send.
+// Host check blocks DNS rebinding; Origin check and JSON-only POSTs block cross-site form posts.
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+app.use((req, res, next) => {
+  if (!LOCAL_HOST.test(req.headers.host ?? "")) return res.status(403).send("forbidden host");
+  const origin = req.headers.origin;
+  if (origin && !LOCAL_ORIGIN.test(origin)) return res.status(403).send("forbidden origin");
+  if (req.method === "POST" && !req.is("application/json")) return res.status(415).send("JSON only");
+  next();
+});
 app.use(express.json());
 
 // Proving takes minutes, so two browser tabs (or a click during a proof) could interleave.
