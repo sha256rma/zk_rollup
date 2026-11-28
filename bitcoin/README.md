@@ -103,6 +103,9 @@ the proofs. Verifier = checks in milliseconds. That's a ZK rollup on Bitcoin."
 - Proofs go in `OP_RETURN` instead of taproot witness data, and there's no BitVM bridge.
 - A production rollup also proves it read Bitcoin correctly (deposits, previous proofs). We skip that.
 - A production rollup posts state changes (data availability), not just the proof.
+- Anyone can post envelopes to Bitcoin. The verifier ignores malformed and duplicate chunks and skips proofs that
+  don't decode, but it takes the first chunk it sees for each index, so a spammer could squat a batch number.
+  A production rollup authenticates the poster (a sequencer signature) or commits to the proof's hash in the envelope.
 
 ## Where this goes next: proofs of AI inference on Bitcoin
 
