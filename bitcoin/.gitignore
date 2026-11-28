@@ -1,0 +1,7 @@
+target/
+proofs/*
+!proofs/.gitkeep
+.groth16/
+web/node_modules/
+web/dist/
+artifacts/

@@ -1,0 +1,37 @@
+services:
+  # A private Bitcoin network (regtest).
+  bitcoind:
+    image: bitcoin/bitcoin:30.0
+    container_name: zk-bitcoind
+    command:
+      - -regtest=1
+      - -server=1
+      - -rpcuser=demo
+      - -rpcpassword=demo
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -fallbackfee=0.0001
+      - -datacarriersize=100000
+      - -txindex=1
+    ports:
+      - "127.0.0.1:18443:18443"   # RPC reachable from this machine only
+
+  # Where the circuit is built and the prover/verifier run.
+  rollup:
+    build: .
+    container_name: zk-rollup
+    command: sleep infinity
+    environment:
+      BITCOIN_RPC: http://bitcoind:18443
+      # Shared with the sibling Groth16 container, so it must be the same path on the host.
+      RISC0_WORK_DIR: ${PWD}/.groth16
+    volumes:
+      - .:/demo
+      - ./.groth16:${PWD}/.groth16
+      - /var/run/docker.sock:/var/run/docker.sock
+      - rollup-target:/target
+      - cargo-registry:/usr/local/cargo/registry
+
+volumes:
+  rollup-target:
+  cargo-registry:

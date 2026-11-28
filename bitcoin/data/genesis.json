@@ -1,0 +1,7 @@
+{
+  "accounts": [
+    { "name": "alice", "balance": 100 },
+    { "name": "bob",   "balance": 50 },
+    { "name": "carol", "balance": 25 }
+  ]
+}

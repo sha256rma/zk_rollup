@@ -1,0 +1,5 @@
+[
+  { "from": "alice", "to": "bob",   "amount": 30 },
+  { "from": "bob",   "to": "carol", "amount": 10 },
+  { "from": "carol", "to": "alice", "amount": 5 }
+]

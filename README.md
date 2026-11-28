@@ -1,5 +1,7 @@
 # simple-zk-rollup
 
+**New: [`bitcoin/`](bitcoin/) is a ZK rollup on Bitcoin.** The circuit is a Rust program in the RISC Zero zkVM, the proof is compressed to Groth16 and written into a Bitcoin transaction on regtest, and a rollup node reads it back and verifies it. Live demo from "Exploring ZKPs in Bitcoin" (Bitshala BOSS Summit, October 2026). The Circom tutorial below is the Ethereum version.
+
 > ## Attribution
 >
 > The tutorial text below and the circuit scaffolding are adapted from
@@ -13,8 +15,9 @@
 > I built this to learn the Circom, SnarkJS and zkutil toolchain end to end,
 > not as original protocol work.
 >
-> Neither this repository nor the upstream carries a licence, so treat the
-> upstream author's terms as governing anything derived from their portion.
+> The upstream carries no licence, so treat the upstream author's terms as
+> governing anything derived from their portion. The `bitcoin/` directory is
+> separate, original work under the MIT licence (`bitcoin/LICENSE`).
 
 
 

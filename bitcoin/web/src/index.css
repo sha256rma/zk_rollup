@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Minimal, Apple-like: system type, white page, hairline cards, one blue accent.
+   Green / red / orange appear only as status colors. Always light, even in dark mode. */
+@theme {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-sunken: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #e3e3e8;
+  --color-proof: #0071e3;
+  --color-proof-soft: #e8f1fd;
+  --color-btc: #b35c00;
+  --color-btc-soft: #fdf1e4;
+  --color-eth: #5e5ce6;
+  --color-eth-soft: #efeffd;
+  --color-good: #1f8a3d;
+  --color-good-soft: #e8f6ec;
+  --color-bad: #d70015;
+  --color-bad-soft: #fdeceb;
+}
+
+
+:root { color-scheme: light; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.01em; }
+.tabular { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

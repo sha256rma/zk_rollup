@@ -1,0 +1,4 @@
+target/
+proofs/
+.git/
+.groth16/
