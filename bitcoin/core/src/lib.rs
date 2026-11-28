@@ -34,7 +34,23 @@ pub struct Journal {
 }
 
 impl State {
+    /// Account names must be non-empty, printable (no NUL or control bytes) and unique.
+    /// This makes the root's encoding (name, 0x00, 8-byte balance, ...) injective: without it a
+    /// prover could re-split the same bytes into different accounts with the same root.
+    pub fn check(&self) -> Result<(), String> {
+        for (i, a) in self.accounts.iter().enumerate() {
+            if a.name.is_empty() || a.name.bytes().any(|b| b < 0x20 || b == 0x7f) {
+                return Err(format!("account {i} has an empty or non-printable name"));
+            }
+            if self.accounts[..i].iter().any(|b| b.name == a.name) {
+                return Err(format!("duplicate account '{}'", a.name));
+            }
+        }
+        Ok(())
+    }
+
     /// A fingerprint of the whole state: change one balance and the root changes.
+    /// Only meaningful for a state that passes `check()`.
     pub fn root(&self) -> [u8; 32] {
         let mut h = Sha256::new();
         for a in &self.accounts {

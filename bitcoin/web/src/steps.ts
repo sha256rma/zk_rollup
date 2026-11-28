@@ -88,6 +88,7 @@ export const CIRCUIT_SOURCE = `fn main() {
     let mut state: State = env::read();       // private input: every balance
     let txs: Vec<Transfer> = env::read();     // private input: the batch
 
+    state.check().expect("malformed state");  // unique, printable names
     let old_root = state.root();
 
     for tx in &txs {

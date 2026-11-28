@@ -36,8 +36,16 @@ fn main() -> Result<()> {
                 else {
                     continue;
                 };
+                // Anyone can post bytes to Bitcoin: ignore malformed envelopes and duplicate chunks.
+                if total == 0 || idx >= total {
+                    continue;
+                }
                 let txid = tx["txid"].as_str().unwrap_or("").to_string();
-                batches.entry(batch).or_default().push(Chunk { batch, idx, total, data, txid, height });
+                let entry = batches.entry(batch).or_default();
+                if entry.iter().any(|c| c.idx == idx) {
+                    continue;
+                }
+                entry.push(Chunk { batch, idx, total, data, txid, height });
             }
         }
     }
@@ -63,15 +71,31 @@ fn main() -> Result<()> {
             "batch": batch, "height": chunks[0].height, "txid": chunks[0].txid,
             "chunks": chunks.len(), "root_before": hex(&root),
         });
-        if chunks.len() != chunks[0].total as usize {
+        if chunks.len() != chunks[0].total as usize || chunks.iter().any(|c| c.total != chunks[0].total) {
             bad("incomplete proof on chain, skipping");
             r["error"] = json!("incomplete proof on chain");
             results.push(r);
             continue;
         }
         let bytes: Vec<u8> = chunks.iter().flat_map(|c| c.data.clone()).collect();
-        let mut receipt: Receipt = bincode::deserialize(&bytes)?;
-        let claimed: Journal = receipt.journal.decode()?;
+        // Untrusted on-chain bytes: a batch that doesn't decode is skipped, not fatal.
+        const MAX_PROOF_BYTES: usize = 1 << 20;
+        let decoded = if bytes.len() > MAX_PROOF_BYTES {
+            Err(anyhow::anyhow!("proof too large ({} bytes)", bytes.len()))
+        } else {
+            bincode::deserialize::<Receipt>(&bytes)
+                .map_err(anyhow::Error::from)
+                .and_then(|rc| rc.journal.decode::<Journal>().map(|j| (rc, j)).map_err(anyhow::Error::from))
+        };
+        let (mut receipt, claimed) = match decoded {
+            Ok(x) => x,
+            Err(e) => {
+                bad(&format!("batch #{batch} does not decode, skipping: {e}"));
+                r["error"] = json!(format!("undecodable proof: {e}"));
+                results.push(r);
+                continue;
+            }
+        };
         println!("  claims  : {} → {}", short(&claimed.old_root), short(&claimed.new_root));
         r["claimed_old_root"] = json!(hex(&claimed.old_root));
         r["claimed_new_root"] = json!(hex(&claimed.new_root));

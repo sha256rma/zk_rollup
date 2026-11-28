@@ -13,6 +13,11 @@ fn main() {
     let mut state: State = env::read();
     let txs: Vec<Transfer> = env::read();
 
+    // The state is a private input from the prover, so check it before hashing it:
+    // with a malformed state, different account lists could share one root.
+    if let Err(e) = state.check() {
+        panic!("malformed state: {e}");
+    }
     let old_root = state.root();
 
     for tx in &txs {
