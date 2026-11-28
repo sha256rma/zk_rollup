@@ -1,6 +1,6 @@
 # simple-zk-rollup
 
-**New: [`bitcoin/`](bitcoin/) is a ZK rollup on Bitcoin.** The circuit is a Rust program in the RISC Zero zkVM, the proof is compressed to Groth16 and written into a Bitcoin transaction on regtest, and a rollup node reads it back and verifies it. Live demo from "Exploring ZKPs in Bitcoin" (Bitshala BOSS Summit, October 2026). The Circom tutorial below is the Ethereum version.
+**New: [`bitcoin/`](bitcoin/) is a ZK rollup on Bitcoin.** The circuit is a Rust program in the RISC Zero zkVM, the proof is compressed to Groth16 and written into a Bitcoin transaction on regtest, and a rollup node reads it back and verifies it. Live demo from "Exploring ZKPs in Bitcoin" at the Bitshala BOSS Summit on 28 October 2026 ([announcement](https://x.com/bitshala_org/status/2115351192989782522)). The Circom tutorial below is the Ethereum version.
 
 > ## Attribution
 >

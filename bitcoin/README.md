@@ -1,6 +1,6 @@
 # ZK rollup on Bitcoin: a 10-minute demo
 
-Live demo from the talk "Exploring ZKPs in Bitcoin", Bitshala BOSS Summit, October 2026.
+Live demo from the talk "Exploring ZKPs in Bitcoin" at the Bitshala BOSS Summit on 28 October 2026 ([announcement](https://x.com/bitshala_org/status/2115351192989782522)). The session covered how zero-knowledge proofs can fit into Bitcoin, what it would take to verify them with Bitcoin's existing scripting, BitVM's optimistic off-chain verification, and client-side validation.
 
 The Bitcoin version of the Ethereum tutorial in `../`, showing the general pattern every
 ZK rollup on Bitcoin follows. The **circuit** is a Rust program run inside the
